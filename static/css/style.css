@@ -1,0 +1,232 @@
+/* Palet dari desain referensi: navy gelap + biru terang */
+:root{
+  --bg:#071426; --bg-alt:#0a1b30; --card:#0e2139; --line:#1b3556;
+  --blue:#2f8fef; --blue-soft:#7cb8f5; --green:#7ee0a8;
+  --text:#e8eef7; --muted:#8ea3bd; --radius:14px;
+  --font:'DM Sans',system-ui,sans-serif; --nav-h:72px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65}
+section[id]{scroll-margin-top:var(--nav-h)}
+a{color:inherit;text-decoration:none}
+.muted{color:var(--muted)} .accent{color:var(--blue)} .green{color:var(--green)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:2000;background:var(--blue);padding:.5rem 1rem;border-radius:8px}
+:focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInSmooth 0.8s ease-out forwards;
+}
+
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(15px); /* Mulai sedikit dari bawah */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* Berhenti di posisi normal */
+  }
+}
+.box {
+  opacity: 0.3;
+  transform: scale(0.98);
+  /* Mengatur transisi mulus pada opacity dan transform */
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.box:hover {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Kondisi awal sebelum terlihat di layar */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  /* Menggunakan cubic-bezier untuk gerakan yang sangat halus */
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+/* Kondisi saat elemen masuk ke area layar */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navbar */
+.navbar{background:rgba(7,20,38,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);min-height:var(--nav-h)}
+.navbar-brand{color:var(--text);font-weight:700;display:flex;gap:.6rem;align-items:center}
+.logo{background:var(--blue);width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.nav-link{color:var(--muted)!important;font-size:.9rem;border-bottom:2px solid transparent}
+.nav-link:hover,.nav-link.active{color:var(--text)!important;border-color:var(--blue)}
+.navbar-toggler{color:var(--text);border-color:var(--line)}
+.btn-brand{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:.55rem 1.3rem;font-weight:500;transition:transform .2s,background .2s}
+.btn-brand:hover{background:#4a9ff3;color:#fff;transform:translateY(-2px)}
+.link-quiet{color:var(--muted)}.link-quiet:hover{color:var(--text)}
+
+/* Hero */
+.hero{padding:calc(var(--nav-h) + 3.5rem) 0 4rem;background:radial-gradient(ellipse at 75% 20%,#0f3158 0,transparent 55%)}
+.pill{display:inline-flex;gap:.5rem;align-items:center;font-size:.75rem;color:var(--green);border:1px solid #1e5a4a;background:#0a2a2c;padding:.3rem .8rem;border-radius:999px}
+.pill i{font-size:.4rem}
+.kicker{color:var(--muted);letter-spacing:.08em;font-size:.85rem;margin:1.4rem 0 .6rem}
+h1{font-size:clamp(2.4rem,6vw,3.9rem);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+.lead{color:#c5d2e4;max-width:30rem;margin:1.2rem 0 1.8rem;font-size:1rem}
+.hero-art{position:relative;height:380px}
+.ring{position:absolute;inset:8% 14%;border:1px solid var(--line);border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(47,143,239,.07) 6px 7px)}
+.mono-big{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:700;letter-spacing:-.06em;background:linear-gradient(#8ec5ff,#2f78c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{position:absolute;left:4%;bottom:14%;margin:0;background:#0b2037;border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;color:var(--blue-soft);font:.78rem 'JetBrains Mono',monospace;transform:rotate(10deg)}
+.tag{position:absolute;right:0;bottom:4%;background:#0f2742;border:1px solid var(--line);border-radius:8px;padding:.4rem .9rem;font-size:.8rem}
+.marquee{background:#0a1d34;border-block:1px solid var(--line);padding:1rem 0;font-size:.78rem;letter-spacing:.04em}
+.marquee i{color:var(--blue);margin-right:.5rem}
+
+/* Sections */
+.sec{padding:4rem 0}.alt{background:var(--bg-alt)}
+.card-x{background:linear-gradient(160deg,#0f2542,var(--card));border:1px solid var(--line);border-radius:var(--radius)}
+.profile{padding:1.8rem}.avatar{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#16436e;border:1px solid var(--blue);color:var(--blue-soft);font-weight:700;margin-bottom:1rem}
+.profile hr{border-color:var(--line);opacity:1}
+.profile dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem;margin:0;font-size:.85rem}.profile dd{margin:0;text-align:right}.profile dt{color:var(--muted);font-weight:400}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding-bottom:1.6rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.4rem - 5px);top:.45rem;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(47,143,239,.18)}
+.timeline small{display:block;color:var(--muted);font-size:.75rem}.timeline strong{display:block;font-size:1.05rem}
+.timeline span{display:block;font-size:.85rem}.timeline p{margin:.5rem 0 0;font-size:.9rem;color:#b9c8dc;max-width:38rem}
+
+/* Portfolio */
+.work{display:block;width:100%;text-align:left;color:inherit;overflow:hidden;padding:0;cursor:zoom-in;transition:transform .25s,border-color .25s}
+.work:hover{transform:translateY(-4px);border-color:var(--blue)}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.work .meta{display:block;padding:1rem 1.1rem}.work small{display:block;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem 1rem;font-size:.85rem}
+
+/* Contact + footer */
+.cta{padding:3rem 1.5rem;background:linear-gradient(160deg,#123a66,#0b2038)}
+#contact-form{max-width:640px;margin-top:1.8rem}
+.form-control,.form-select{background:#0a1b30;border:1px solid var(--line);color:var(--text)}
+.form-control:focus,.form-select:focus{background:#0a1b30;color:var(--text);border-color:var(--blue);box-shadow:0 0 0 .2rem rgba(47,143,239,.25)}
+.footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg)}
+.footer li{margin-bottom:.4rem}.footer a:hover{color:var(--blue-soft)}
+.social{display:flex;gap:.6rem}.social a{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .2s}.social a:hover{background:var(--blue)}
+#to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:1030}
+#to-top.show{opacity:1;pointer-events:auto}#to-top:hover{transform:translateY(-3px)}
+
+/* Fade-in saat scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:991px){.navbar-collapse{padding:1rem 0}.hero-art{height:300px}.mono-big{font-size:6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+.hero-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mono-big {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  width: 40px;
+  height: 60px;
+  max-width: 75vw;
+  max-height: 75vw;
+  object-fit: cover;
+  border-radius: 0 0 250px 180px;
+}
+img {
+  max-width: 100%;
+  max-height: 180%;
+  object-fit: cover;
+  height: 570px;
+  width: 480px;
+  position: absolute;
+  z-index: 3;
+  transform: translateY(-23%);
+
+}
+
+/* Mencegah layar HP bisa digeser ke samping (horizontal scroll) */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Pembungkus utama foto profil & badge */
+.hero-image-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-inline: auto;
+}
+
+.hero-image-wrapper img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Style dasar kedua floating badge */
+.floating-badge {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   PENYESUAIAN TABLET & MOBILE (< 992px)
+   ========================================= */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Beri jarak aman agar kepala foto tidak menabrak tombol CTA */
+  .hero-image-wrapper {
+    margin-top: 3rem;
+    max-width: 320px; /* Batasi lebar foto agar proporsional di HP */
+  }
+
+  /* Tarik badge mindset masuk ke dalam batas layar kiri */
+  .badge-mindset {
+    left: 0 !important;
+    bottom: 24px !important;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  /* Rapikan badge kanan agar tidak keluar tepi kanan */
+  .badge-tagline {
+    right: 0 !important;
+    bottom: -14px !important;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.85rem;
+  }
+}
+
+/* =========================================
+   LAYAR HP KECIL (< 420px)
+   ========================================= */
+@media (max-width: 420px) {
+  /* Ubah badge melayang menjadi susunan rapi di bawah foto agar tidak saling tumpuk */
+  .hero-badges-mobile-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .floating-badge {
+    position: static !important;
+    width: fit-content;
+  }
+}

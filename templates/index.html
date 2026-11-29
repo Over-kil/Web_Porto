@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Farhan — Portofolio Mahasiswa Informatika</title>
+  <meta name="description" content="Portofolio Muhammad Farhan, mahasiswa Informatika UNU Yogyakarta: teknologi, desain visual, dan komunikasi.">
+  <meta property="og:title" content="Muhammad Farhan — Portofolio">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="90" tabindex="0">
+<a class="skip" href="#beranda">Lewati ke konten</a>
+
+
+<!-- NAVBAR: tetap di atas; link menggulir halus ke section tanpa pindah halaman -->
+<nav class="navbar navbar-expand-lg fixed-top" aria-label="Navigasi utama">
+  <div class="container">
+    <a class="navbar-brand" href="#beranda"><span class="logo">f.</span> farhan.</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        {% for id, t in [('beranda','Beranda'),('tentang','Tentang'),('pengalaman','Pengalaman'),('keahlian','Keahlian')] %}
+        <li class="nav-item"><a class="nav-link" href="#{{ id }}">{{ t }}</a></li>{% endfor %}
+      </ul>
+      <a href="#kontak" class="btn btn-brand">Mari Terhubung</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HERO: teks kiri, visual kanan (parallax) -->
+<section id="beranda" class="hero">
+  <div class="container"><div class="row align-items-center g-5">
+    <div class="col-lg-6 reveal">
+      <span class="pill"><i class="fa-solid fa-circle"></i> Terbuka untuk kolaborasi &amp; kesempatan baru</span>
+      <p class="kicker">Halo, saya Muhammad Farhan</p>
+      <h1>Ide kreatif.<br>Semangat belajar.<br><span class="accent">Dampak nyata.</span></h1>
+      <p class="lead">Mahasiswa Informatika yang menghubungkan teknologi, desain, dan komunikasi untuk menciptakan sesuatu yang bermakna.</p>
+      <div class="d-flex gap-3 align-items-center flex-wrap">
+        <a href="#tentang" class="btn btn-brand btn-lg">Jelajahi Portofolio <i class="fa-solid fa-arrow-right ms-2"></i></a>
+        <a href="#kontak" class="link-quiet"><i class="fa-solid fa-envelope me-2"></i>Hubungi saya</a>
+      </div>
+    </div>
+    <div class="col-lg-6 reveal">
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring" data-speed="0.04"></div>
+        <img src="static/img/frhn.png" alt="Foto Farhan">
+  </div>
+        <pre class="code" data-speed="0.12"class="badge-mindset position-absolute z-3" style="bottom: 40px; left: -30px;">const mindset = "keep learning";</pre>
+        <div class="tag" data-speed="0.16"><i class="fa-solid fa-arrow-trend-up me-2"></i>Learn. Create. Contribute.</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="container d-flex justify-content-between flex-wrap gap-2">
+  {% for t in ['Informatika','Desain Visual','Komunikasi','Manajemen Proyek','Kolaborasi'] %}<span><i class="fa-solid fa-asterisk"></i> {{ t }}</span>{% endfor %}
+</div></div>
+
+<!-- TENTANG -->
+<section id="tentang" class="sec"><div class="container"><div class="row g-5 align-items-center">
+  <div class="col-lg-5 reveal"><div class="card-x profile">
+    <span class="avatar">MF</span>
+    <h3>Muhammad Farhan</h3><p class="muted">Mahasiswa S1 Informatika</p><hr>
+    <dl><dt>Pendidikan</dt><dd>UNU Yogyakarta</dd><dt>Fokus</dt><dd>Teknologi &amp; Kreativitas</dd><dt>Semangat</dt><dd class="green">Selalu ingin belajar</dd></dl>
+  </div></div>
+  <div class="col-lg-7 reveal">
+    <p class="kicker">Tentang saya</p>
+    <h2>Rasa ingin tahu adalah awal dari <span class="accent">karya yang baik.</span></h2>
+    <p>Saya mahasiswa baru Informatika di Universitas Nahdlatul Ulama Yogyakarta dengan dedikasi tinggi, etos kerja kuat, dan pola pikir inovatif.</p>
+    <p>Terbiasa bekerja dalam tekanan dengan pendekatan kreatif dalam pemecahan masalah. Saya percaya teknologi dan ide segar dapat memberikan kontribusi positif, terutama saat dipadukan dengan kolaborasi dan kedisiplinan.</p>
+  </div>
+</div></div></section>
+
+<!-- PENGALAMAN: timeline (pendidikan + organisasi) -->
+<section id="pengalaman" class="sec alt"><div class="container">
+  <p class="kicker reveal">Perjalanan saya</p><h2 class="reveal">Belajar dari <span class="accent">pengalaman.</span></h2>
+  <div class="row g-5 mt-1">
+    <div class="col-lg-5 reveal"><h3 class="h5 mb-4"><i class="fa-solid fa-graduation-cap me-2 accent"></i>Pendidikan</h3>
+      <ol class="timeline">{% for e in education %}<li><small>{{ e.period }}</small><strong>{{ e.title }}</strong><span class="muted">{{ e.subtitle }}</span></li>{% endfor %}</ol></div>
+    <div class="col-lg-7 reveal"><h3 class="h5 mb-4"><i class="fa-solid fa-people-group me-2 accent"></i>Organisasi &amp; Proyek</h3>
+      <ol class="timeline">{% for e in experience %}<li><small>{{ e.period }}</small><strong>{{ e.title }}</strong><span class="muted">{{ e.subtitle }}</span><p>{{ e.description }}</p></li>{% endfor %}</ol></div>
+  </div>
+</div></section>
+
+
+<!-- PORTOFOLIO: galeri dengan lightbox -->
+<!--<section id="portofolio" class="sec"><div class="container">
+  <p class="kicker reveal">Portofolio pilihan</p><h2 class="reveal">Kontribusi menjadi <span class="accent">karya.</span></h2>
+  <div class="row g-4 mt-1">
+    {% for p in project %}
+    <div class="col-md-4 reveal"><button class="card-x work" data-bs-toggle="modal" data-bs-target="#lightbox"
+        data-img="{{ p.extra }}" data-title="{{ p.title }}" data-desc="{{ p.description }}">
+      <img src="{{ p.extra }}" alt="{{ p.title }}" loading="lazy">
+      <span class="meta"><small>{{ p.subtitle }}</small><strong>{{ p.title }}</strong></span></button></div>
+    {% endfor %}
+  </div>
+</div></section>-->
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="sec alt"><div class="container"><div class="row g-5">
+  <div class="col-lg-4 reveal"><p class="kicker">Keahlian</p><h2>Perpaduan logika dan <span class="accent">kreativitas.</span></h2><p class="muted">Bekal yang terus saya asah untuk menghadapi tantangan dan mewujudkan ide bersama.</p></div>
+  <div class="col-lg-8 reveal">
+    <h3 class="h6 muted">Hard skills</h3><div class="chips">{% for s in hard_skill %}<span>{{ s.title }}</span>{% endfor %}</div>
+    <h3 class="h6 muted mt-4">Soft skills</h3><div class="chips">{% for s in soft_skill %}<span>{{ s.title }}</span>{% endfor %}</div>
+  </div>
+</div></div></section>
+
+<!-- KONTAK -->
+<section id="kontak" class="sec"><div class="container"><div class="card-x cta reveal">
+  <p class="kicker text-center">Punya ide atau kesempatan menarik?</p>
+  <h2 class="text-center">Mari mulai <span class="accent">percakapan.</span></h2>
+  <form id="contact-form" class="mx-auto" novalidate>
+    <div class="row g-3">
+      <div class="col-md-6"><label for="name" class="form-label">Nama</label><input id="name" class="form-control" required minlength="2"><div class="invalid-feedback">Isi nama Anda.</div></div>
+      <div class="col-md-6"><label for="email" class="form-label">Email</label><input id="email" type="email" class="form-control" required><div class="invalid-feedback">Masukkan email yang valid.</div></div>
+      <div class="col-12"><label for="body" class="form-label">Pesan</label><textarea id="body" rows="4" class="form-control" required minlength="10"></textarea><div class="invalid-feedback">Pesan minimal 10 karakter.</div></div>
+      <div class="col-12 text-center"><button class="btn btn-brand btn-lg">Kirim Pesan</button><p id="form-status" role="status" class="mt-3 mb-0"></p></div>
+    </div>
+  </form>
+</div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="row g-4">
+  <div class="col-md-4"><strong class="fs-5">farhan.</strong><p class="muted mt-2">Mahasiswa Informatika UNU Yogyakarta. Terus belajar, terus berkarya.</p></div>
+  <div class="col-6 col-md-2"><h4 class="h6">Tautan</h4><ul class="list-unstyled"><li><a href="#tentang">Tentang</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a href="#portofolio">Portofolio</a></li><li><a href="#keahlian">Keahlian</a></li></ul></div>
+  <div class="col-6 col-md-3"><h4 class="h6">Kontak</h4><ul class="list-unstyled"><li><a href="mailto:muhammadfrhn669@gmail.com">muhammadfrhn669@gmail.com</a></li><li class="muted">Yogyakarta, Indonesia</li></ul></div>
+  <div class="col-md-3"><h4 class="h6">Sosial</h4><div class="social">
+    <a href="mailto:muhammadfrhn669@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://www.instagram.com/_frhn124/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/628102537571" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://github.com/Over-kil" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></div></div>
+</div><p class="muted small mt-4 mb-0">© 2026 Muhammad Farhan. <a href="{{ url_for('login') }}">Admin</a></p></div></footer>
+
+<!-- LIGHTBOX -->
+<div class="modal fade" id="lightbox" tabindex="-1" aria-labelledby="lb-title" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content card-x">
+  <div class="modal-header border-0"><h3 class="modal-title h5" id="lb-title"></h3><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body pt-0"><img id="lb-img" class="img-fluid rounded" alt=""><p id="lb-desc" class="muted mt-3 mb-0"></p></div>
+</div></div></div>
+
+<button id="to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/main.js"></script>
+</body></html>
